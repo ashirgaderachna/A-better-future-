@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Better Future? - Eyal Weintraub Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d6a4f;
+            --secondary: #52b788;
+            --accent: #95d5b2;
+            --success: #40916c;
+            --error: #d62828;
+            --bg-main: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-dark: #1b4332;
+            --text-light: #52796f;
+            --border: #d8f3dc;
+            --shadow: rgba(45, 106, 79, 0.1);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #d8f3dc 0%, #f8f9fa 50%, #b7e4c7 100%);
+            color: var(--text-dark);
+            line-height: 1.7;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px var(--shadow);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1b4332 100%);
+            color: white;
+            padding: 3.5rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '🌍';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+        }
+
+        .content {
+            padding: 3rem 2.5rem;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 4px solid var(--secondary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .reading-text {
+            background: linear-gradient(135deg, #f1faee 0%, #f8f9fa 100%);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border-left: 6px solid var(--secondary);
+            margin-bottom: 2rem;
+            font-family: 'Merriweather', serif;
+            line-height: 1.9;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        .reading-text h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+        }
+
+        .reading-text p {
+            margin-bottom: 1.25rem;
+            color: var(--text-dark);
+            text-align: justify;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+            border: 2px solid var(--accent);
+            padding: 1.75rem;
+            border-radius: 14px;
+            margin-bottom: 2.5rem;
+        }
+
+        .instructions h4 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .instructions ul {
+            margin-left: 1.5rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-card:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 6px 20px var(--shadow);
+        }
+
+        .question-card.answered {
+            background: #f8f9fa;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .question-type {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 0.5rem;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option {
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .option:hover {
+            border-color: var(--secondary);
+            background: white;
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background: linear-gradient(135deg, #d8f3dc 0%, #e8f5e9 100%);
+        }
+
+        .option.incorrect {
+            border-color: var(--error);
+            background: linear-gradient(135deg, #ffe0e0 0%, #ffeded 100%);
+        }
+
+        .option.correct::after {
+            content: '✓';
+            color: var(--success);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .option.incorrect::after {
+            content: '✗';
+            color: var(--error);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1.25rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1.25rem 2.5rem;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #1b4332 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(45, 106, 79, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #40916c 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(82, 183, 136, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .score-container {
+            margin-top: 3rem;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, var(--success) 0%, var(--primary) 100%);
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        .score-container.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .score-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .score-value {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .score-message {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .progress-bar {
+            background: var(--border);
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .question-card {
+                padding: 1.5rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+
+            .score-value {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 A Better Future?</h1>
+            <p>Eyal Weintraub & Youth Climate Action</p>
+        </div>
+
+        <div class="content">
+            <!-- Reading Text Section -->
+            <div class="section">
+                <h2 class="section-title">📖 Reading Text</h2>
+                <div class="reading-text">
+                    <h3>Lesson C Page 39 – A better future?</h3>
+                    <p>Eyal Weintraub is a young Argentinian with clear ideas about the opportunities his generation has to influence their future. He uses social media and digital tools to educate people in Argentina and across Latin America about environmental issues and what actions they can take. Eyal explained his story on the podcast Overheard at National Geographic.</p>
+                    
+                    <p>At the age of eighteen, Eyal Weintraub was inspired by the Fridays for Future Movement and Greta Thunberg's actions to educate young people in Argentina. He says, 'There was lots of interest in social media … but there was no organization.' He decided to start Jovenes por el Clima Argentina (Youth for Climate, Argentina) with his high school friend, Bruno Rodríguez. Eyal explains how only a few weeks after they began posting on social media, they suddenly 'had thousands of people participating all over the country – over 5,000 just in the city of Buenos Aires. And from that, everything kind of started growing in a snowball.' This huge response was a surprise to Eyal. It showed him that there were a lot of people ready to take action and that social media was effective in educating them: 'I began to understand that individual actions, although necessary, were not enough.'</p>
+                    
+                    <p>In fact, Jovenes Por El Clima Argentina had a tremendous impact in Argentina. The group was successful in helping Argentina recognize the importance of climate change, and the country was the first in Latin America to declare a national climate emergency. Jovenes por el Clima Argentina had an important role in telling people about and supporting new environmental education laws.</p>
+                    
+                    <p>As a student at university, Eyal was doing a degree in International Relations, but he continued with his work in climate education. Building on the success of Jovenes por el Clima Argentina, he started a new project.</p>
+                </div>
+            </div>
+
+            <!-- Quiz Section -->
+            <div class="section">
+                <h2 class="section-title">✏️ Comprehension Quiz</h2>
+                
+                <div class="instructions">
+                    <h4>📋 Instructions:</h4>
+                    <ul>
+                        <li>Read each question carefully</li>
+                        <li>Choose the best answer from the four options (A, B, C, or D)</li>
+                        <li>Click "Submit Quiz" when you finish all 12 questions</li>
+                        <li>You will see your score and which answers are correct</li>
+                    </ul>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+
+                <div id="questionsContainer">
+                    <!-- Questions will be inserted here by JavaScript -->
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="submitQuiz()" id="submitBtn">
+                        ✓ Submit Quiz
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetQuiz()">
+                        ↺ Reset Quiz
+                    </button>
+                </div>
+
+                <div class="score-container" id="scoreContainer">
+                    <div class="score-title">Your Results</div>
+                    <div class="score-value" id="scoreValue">0/12</div>
+                    <div class="score-message" id="scoreMessage"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                type: 'Factual Recall',
+                question: 'How old was Eyal Weintraub when he started his climate activism?',
+                options: [
+                    'Sixteen years old',
+                    'Seventeen years old',
+                    'Eighteen years old',
+                    'Nineteen years old'
+                ],
+                correct: 2
+            },
+            {
+                type: 'Factual Recall',
+                question: 'What is the name of the organization that Eyal started in Argentina?',
+                options: [
+                    'Fridays for Future Argentina',
+                    'Jovenes por el Clima Argentina',
+                    'Climate Action Argentina',
+                    'Youth Environmental Argentina'
+                ],
+                correct: 1
+            },
+            {
+                type: 'Inference',
+                question: 'What does the phrase "growing in a snowball" suggest about the movement?',
+                options: [
+                    'It became colder and less popular',
+                    'It stayed the same size',
+                    'It grew bigger and faster over time',
+                    'It melted away quickly'
+                ],
+                correct: 2
+            },
+            {
+                type: 'Main Idea',
+                question: 'What is the main purpose of this text?',
+                options: [
+                    'To explain environmental problems in Argentina',
+                    'To describe how one young person created climate change awareness',
+                    'To compare different environmental organizations',
+                    'To teach people about social media'
+                ],
+                correct: 1
+            },
+            {
+                type: 'Vocabulary in Context',
+                question: 'What does "influence" mean in the sentence "opportunities his generation has to influence their future"?',
+                options: [
+                    'To ignore or avoid',
+                    'To have an effect on or change',
+                    'To copy or imitate',
+                    'To destroy or damage'
+                ],
+                correct: 1
+            },
+            {
+                type: 'Factual Recall',
+                question: 'Who inspired Eyal to start educating young people about climate change?',
+                options: [
+                    'His university professor',
+                    'Bruno Rodríguez',
+                    'Greta Thunberg and Fridays for Future Movement',
+                    'National Geographic podcast hosts'
+                ],
+                correct: 2
+            },
+            {
+                type: 'Inference',
+                question: 'Why was Eyal surprised by the response to his social media posts?',
+                options: [
+                    'Nobody liked his posts',
+                    'Thousands of people participated so quickly',
+                    'Only his friends responded',
+                    'The government stopped his posts'
+                ],
+                correct: 1
+            },
+            {
+                type: 'Factual Recall',
+                question: 'What achievement did Argentina accomplish first in Latin America?',
+                options: [
+                    'Started a youth climate organization',
+                    'Banned plastic bags',
+                    'Declared a national climate emergency',
+                    'Created environmental education laws'
+                ],
+                correct: 2
+            },
+            {
+                type: 'Vocabulary in Context',
+                question: 'What does "tremendous impact" mean in the text?',
+                options: [
+                    'A very small effect',
+                    'A very large and powerful effect',
+                    'A negative result',
+                    'No effect at all'
+                ],
+                correct: 1
+            },
+            {
+                type: 'Inference',
+                question: 'What did Eyal learn about individual actions?',
+                options: [
+                    'Individual actions are the only solution',
+                    'Individual actions are not important',
+                    'Individual actions are necessary but not enough alone',
+                    'Individual actions should be avoided'
+                ],
+                correct: 2
+            },
+            {
+                type: 'Factual Recall',
+                question: 'What subject was Eyal studying at university?',
+                options: [
+                    'Environmental Science',
+                    'Social Media Marketing',
+                    'Climate Education',
+                    'International Relations'
+                ],
+                correct: 3
+            },
+            {
+                type: 'Main Idea',
+                question: 'What key message does this text communicate about young people?',
+                options: [
+                    'Young people should focus only on their studies',
+                    'Young people cannot make real changes',
+                    'Young people can use social media to create positive change',
+                    'Young people should wait until they are older to take action'
+                ],
+                correct: 2
+            }
+        ];
+
+        let selectedAnswers = new Array(questions.length).fill(null);
+
+        function initQuiz() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                questionCard.id = `question-${index}`;
+
+                const optionsHTML = q.options.map((option, optIndex) => `
+                    <div class="option" id="option-${index}-${optIndex}">
+                        <input 
+                            type="radio" 
+                            name="question-${index}" 
+                            id="radio-${index}-${optIndex}"
+                            value="${optIndex}"
+                            onchange="selectAnswer(${index}, ${optIndex})"
+                        >
+                        <label for="radio-${index}-${optIndex}">
+                            <strong>${String.fromCharCode(65 + optIndex)}.</strong> ${option}
+                        </label>
+                    </div>
+                `).join('');
+
+                questionCard.innerHTML = `
+                    <div class="question-header">
+                        <div class="question-number">${index + 1}</div>
+                        <div>
+                            <div class="question-text">${q.question}</div>
+                            <span class="question-type">${q.type}</span>
+                        </div>
+                    </div>
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+                `;
+
+                container.appendChild(questionCard);
+            });
+        }
+
+        function selectAnswer(questionIndex, optionIndex) {
+            selectedAnswers[questionIndex] = optionIndex;
+            document.getElementById(`question-${questionIndex}`).classList.add('answered');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answered = selectedAnswers.filter(a => a !== null).length;
+            const percentage = (answered / questions.length) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+        }
+
+        function submitQuiz() {
+            // Check if all questions are answered
+            if (selectedAnswers.includes(null)) {
+                alert('Please answer all questions before submitting!');
+                return;
+            }
+
+            let score = 0;
+
+            questions.forEach((q, qIndex) => {
+                const userAnswer = selectedAnswers[qIndex];
+                const correctAnswer = q.correct;
+
+                // Mark all options
+                q.options.forEach((option, oIndex) => {
+                    const optionElement = document.getElementById(`option-${qIndex}-${oIndex}`);
+                    const radioElement = document.getElementById(`radio-${qIndex}-${oIndex}`);
+                    
+                    // Disable all radios
+                    radioElement.disabled = true;
+
+                    // Mark correct answer
+                    if (oIndex === correctAnswer) {
+                        optionElement.classList.add('correct');
+                    }
+                    
+                    // Mark incorrect user answer
+                    if (oIndex === userAnswer && userAnswer !== correctAnswer) {
+                        optionElement.classList.add('incorrect');
+                    }
+                });
+
+                // Count score
+                if (userAnswer === correctAnswer) {
+                    score++;
+                }
+            });
+
+            // Display score
+            displayScore(score);
+
+            // Disable submit button
+            document.getElementById('submitBtn').disabled = true;
+
+            // Scroll to score
+            setTimeout(() => {
+                document.getElementById('scoreContainer').scrollIntoView({ behavior: 'smooth' });
+            }, 300);
+        }
+
+        function displayScore(score) {
+            const total = questions.length;
+            const percentage = Math.round((score / total) * 100);
+            
+            let message = '';
+            if (percentage >= 90) {
+                message = '🎉 Excellent! You have great comprehension skills!';
+            } else if (percentage >= 75) {
+                message = '👏 Very good! You understood most of the text!';
+            } else if (percentage >= 60) {
+                message = '👍 Good job! Keep practicing your reading skills!';
+            } else {
+                message = '💪 Keep trying! Read the text again and practice more!';
+            }
+
+            document.getElementById('scoreValue').textContent = `${score}/${total}`;
+            document.getElementById('scoreMessage').textContent = `${percentage}% - ${message}`;
+            document.getElementById('scoreContainer').classList.add('show');
+        }
+
+        function resetQuiz() {
+            selectedAnswers = new Array(questions.length).fill(null);
+            document.getElementById('scoreContainer').classList.remove('show');
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('progressBar').style.width = '0%';
+            
+            // Reset all question cards
+            questions.forEach((q, qIndex) => {
+                document.getElementById(`question-${qIndex}`).classList.remove('answered');
+                
+                q.options.forEach((option, oIndex) => {
+                    const optionElement = document.getElementById(`option-${qIndex}-${oIndex}`);
+                    const radioElement = document.getElementById(`radio-${qIndex}-${oIndex}`);
+                    
+                    radioElement.checked = false;
+                    radioElement.disabled = false;
+                    optionElement.classList.remove('correct', 'incorrect');
+                });
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize quiz on page load
+        window.onload = function() {
+            initQuiz();
+        };
+    </script>
+</body>
+</html>
